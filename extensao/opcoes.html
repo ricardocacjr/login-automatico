@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Logins automáticos</title>
+  <style>
+    body { font: 15px system-ui, sans-serif; max-width: 480px; margin: 32px auto; padding: 0 16px; }
+    label, input { display: block; width: 100%; box-sizing: border-box; }
+    input { margin: 4px 0 12px; padding: 8px; }
+    select { display: block; width: 100%; margin: 4px 0 12px; padding: 8px; }
+    button { padding: 6px 12px; }
+    ul { padding: 0; list-style: none; }
+    li { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid #ddd; }
+    li span { flex-basis: 100%; }
+    li code { flex-basis: 100%; font-size: 16px; word-break: break-all; }
+    li code:empty { display: none; }
+    li a { font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Logins automáticos</h1>
+  <p>As senhas ficam guardadas neste Chrome <strong>sem criptografia</strong>. Use só em computador de confiança.</p>
+
+  <h2>Meus logins</h2>
+  <p>Se já estiver logado em outro, clique em Sair no site antes de Entrar. Para favoritar, arraste o "Entrar" para a barra de favoritos.</p>
+  <ul id="lista"></ul>
+
+  <h2>Adicionar ou trocar senha</h2>
+  <form id="formulario">
+    <label for="site">Site</label>
+    <select id="site">
+      <option value="nfse">NFS-e</option>
+      <option value="bling">Bling</option>
+    </select>
+    <label for="nome">Nome (ex.: nome da empresa)</label>
+    <input id="nome" autocomplete="off">
+    <label for="usuario">Usuário (CNPJ, CPF ou e-mail)</label>
+    <input id="usuario" autocomplete="off" required>
+    <label for="senha">Senha</label>
+    <input id="senha" type="password" autocomplete="new-password" required>
+    <button type="submit">Salvar</button>
+  </form>
+  <p id="aviso"></p>
+
+  <h2>Backup</h2>
+  <p>O arquivo sai protegido pela senha que você escolher aqui. Use uma senha longa e não a perca.</p>
+  <label for="senha-backup">Senha do backup</label>
+  <input id="senha-backup" type="password" autocomplete="new-password">
+  <label for="senha-backup-2">Repita a senha (só para fazer o backup)</label>
+  <input id="senha-backup-2" type="password" autocomplete="new-password">
+  <p><button type="button" id="fazer-backup">Fazer backup</button></p>
+  <label for="arquivo-backup">Arquivo para restaurar</label>
+  <input id="arquivo-backup" type="file" accept=".json">
+  <p><button type="button" id="restaurar">Restaurar</button></p>
+  <p id="aviso-backup"></p>
+
+  <script src="opcoes.js"></script>
+  <script src="backup.js"></script>
+</body>
+</html>

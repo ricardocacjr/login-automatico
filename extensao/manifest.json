@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Login automático NFS-e e Bling",
+  "version": "1.4",
+  "description": "Entra na NFS-e ou no Bling quando o link termina em #auto.",
+  "permissions": ["storage"],
+  "action": { "default_title": "Logins automáticos" },
+  "background": { "service_worker": "fundo.js" },
+  "options_page": "opcoes.html",
+  "content_scripts": [
+    {
+      "matches": ["https://www.nfse.gov.br/EmissorNacional/Login*", "https://www.bling.com.br/login*"],
+      "js": ["entrar.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
