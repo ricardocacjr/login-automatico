@@ -76,3 +76,7 @@ Restaurar não apaga logins. Se o mesmo usuário já existir no mesmo site, o no
 | `extensao/opcoes.html` e `opcoes.js` | Tela de logins |
 | `extensao/backup.js` | Backup e restauração |
 | `extensao/manifest.json` | Permissões (só `storage`) e sites |
+
+## Licença
+
+[MIT](LICENSE). Sem garantia: use por sua conta.
